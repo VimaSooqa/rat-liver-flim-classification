@@ -20,6 +20,8 @@ results/cache/
 *.tmp
 
 # LaTeX
+report/main.pdf
+report/build.txt
 report/*.aux
 report/*.log
 report/*.out

@@ -1,6 +1,9 @@
-FLIM final report
+Rat Liver Tissue Classification from Single-Cell FLIM
 
-Open main.tex in Overleaf or run pdflatex main.tex twice from this directory.
-Figures are embedded from the executed notebook; tables are derived from saved outputs.
-The notebook is available at ../notebooks/ida_proj.ipynb.
-No data or cache is required to compile the report.
+Use main.tex as the root document and pdfLaTeX as the compiler.
+The figures and tables are included. No notebook execution, shell escape or external bibliography is needed.
+For a local build run the following command twice from this directory.
+
+pdflatex -no-shell-escape -halt-on-error -jobname=report main.tex
+
+The companion supplement contains the checks, split assignments, bootstrap draws and revision notes.

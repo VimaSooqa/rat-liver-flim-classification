@@ -1,0 +1,391 @@
+prefix,model,true,norma,steat,fibr
+0,kNN,norma,314,9,14
+0,kNN,steat,0,0,0
+0,kNN,fibr,0,0,0
+0,Logistic Regression,norma,333,1,3
+0,Logistic Regression,steat,0,0,0
+0,Logistic Regression,fibr,0,0,0
+0,Additive Spline,norma,329,4,4
+0,Additive Spline,steat,0,0,0
+0,Additive Spline,fibr,0,0,0
+0,RBF Logistic,norma,325,2,10
+0,RBF Logistic,steat,0,0,0
+0,RBF Logistic,fibr,0,0,0
+0,Random Forest,norma,311,10,16
+0,Random Forest,steat,0,0,0
+0,Random Forest,fibr,0,0,0
+1,kNN,norma,0,0,0
+1,kNN,steat,0,53,196
+1,kNN,fibr,0,105,22
+1,Logistic Regression,norma,0,0,0
+1,Logistic Regression,steat,1,53,195
+1,Logistic Regression,fibr,28,93,6
+1,Additive Spline,norma,0,0,0
+1,Additive Spline,steat,0,33,216
+1,Additive Spline,fibr,1,121,5
+1,RBF Logistic,norma,0,0,0
+1,RBF Logistic,steat,0,31,218
+1,RBF Logistic,fibr,0,118,9
+1,Random Forest,norma,0,0,0
+1,Random Forest,steat,2,71,176
+1,Random Forest,fibr,0,116,11
+10,kNN,norma,0,0,0
+10,kNN,steat,54,70,91
+10,kNN,fibr,39,29,127
+10,Logistic Regression,norma,0,0,0
+10,Logistic Regression,steat,126,89,0
+10,Logistic Regression,fibr,44,51,100
+10,Additive Spline,norma,0,0,0
+10,Additive Spline,steat,94,104,17
+10,Additive Spline,fibr,46,41,108
+10,RBF Logistic,norma,0,0,0
+10,RBF Logistic,steat,91,73,51
+10,RBF Logistic,fibr,29,14,152
+10,Random Forest,norma,0,0,0
+10,Random Forest,steat,46,79,90
+10,Random Forest,fibr,29,33,133
+11,kNN,norma,0,0,0
+11,kNN,steat,20,186,126
+11,kNN,fibr,48,186,90
+11,Logistic Regression,norma,0,0,0
+11,Logistic Regression,steat,2,325,5
+11,Logistic Regression,fibr,19,303,2
+11,Additive Spline,norma,0,0,0
+11,Additive Spline,steat,113,204,15
+11,Additive Spline,fibr,13,299,12
+11,RBF Logistic,norma,0,0,0
+11,RBF Logistic,steat,9,179,144
+11,RBF Logistic,fibr,29,255,40
+11,Random Forest,norma,0,0,0
+11,Random Forest,steat,0,205,127
+11,Random Forest,fibr,45,207,72
+12,kNN,norma,0,0,0
+12,kNN,steat,6,409,32
+12,kNN,fibr,134,144,39
+12,Logistic Regression,norma,0,0,0
+12,Logistic Regression,steat,3,350,94
+12,Logistic Regression,fibr,80,230,7
+12,Additive Spline,norma,0,0,0
+12,Additive Spline,steat,2,334,111
+12,Additive Spline,fibr,34,257,26
+12,RBF Logistic,norma,0,0,0
+12,RBF Logistic,steat,2,358,87
+12,RBF Logistic,fibr,10,254,53
+12,Random Forest,norma,0,0,0
+12,Random Forest,steat,3,384,60
+12,Random Forest,fibr,106,161,50
+13,kNN,norma,203,0,0
+13,kNN,steat,0,0,0
+13,kNN,fibr,17,181,25
+13,Logistic Regression,norma,203,0,0
+13,Logistic Regression,steat,0,0,0
+13,Logistic Regression,fibr,4,208,11
+13,Additive Spline,norma,203,0,0
+13,Additive Spline,steat,0,0,0
+13,Additive Spline,fibr,11,182,30
+13,RBF Logistic,norma,203,0,0
+13,RBF Logistic,steat,0,0,0
+13,RBF Logistic,fibr,14,182,27
+13,Random Forest,norma,203,0,0
+13,Random Forest,steat,0,0,0
+13,Random Forest,fibr,8,196,19
+14,kNN,norma,165,0,1
+14,kNN,steat,0,0,0
+14,kNN,fibr,0,0,0
+14,Logistic Regression,norma,163,0,3
+14,Logistic Regression,steat,0,0,0
+14,Logistic Regression,fibr,0,0,0
+14,Additive Spline,norma,165,0,1
+14,Additive Spline,steat,0,0,0
+14,Additive Spline,fibr,0,0,0
+14,RBF Logistic,norma,165,0,1
+14,RBF Logistic,steat,0,0,0
+14,RBF Logistic,fibr,0,0,0
+14,Random Forest,norma,163,1,2
+14,Random Forest,steat,0,0,0
+14,Random Forest,fibr,0,0,0
+15,kNN,norma,194,36,43
+15,kNN,steat,0,0,0
+15,kNN,fibr,0,0,0
+15,Logistic Regression,norma,182,76,15
+15,Logistic Regression,steat,0,0,0
+15,Logistic Regression,fibr,0,0,0
+15,Additive Spline,norma,184,59,30
+15,Additive Spline,steat,0,0,0
+15,Additive Spline,fibr,0,0,0
+15,RBF Logistic,norma,201,46,26
+15,RBF Logistic,steat,0,0,0
+15,RBF Logistic,fibr,0,0,0
+15,Random Forest,norma,180,57,36
+15,Random Forest,steat,0,0,0
+15,Random Forest,fibr,0,0,0
+16,kNN,norma,156,83,41
+16,kNN,steat,0,0,0
+16,kNN,fibr,0,0,0
+16,Logistic Regression,norma,152,51,77
+16,Logistic Regression,steat,0,0,0
+16,Logistic Regression,fibr,0,0,0
+16,Additive Spline,norma,151,65,64
+16,Additive Spline,steat,0,0,0
+16,Additive Spline,fibr,0,0,0
+16,RBF Logistic,norma,149,66,65
+16,RBF Logistic,steat,0,0,0
+16,RBF Logistic,fibr,0,0,0
+16,Random Forest,norma,158,74,48
+16,Random Forest,steat,0,0,0
+16,Random Forest,fibr,0,0,0
+17,kNN,norma,266,107,5
+17,kNN,steat,0,0,0
+17,kNN,fibr,0,0,0
+17,Logistic Regression,norma,267,108,3
+17,Logistic Regression,steat,0,0,0
+17,Logistic Regression,fibr,0,0,0
+17,Additive Spline,norma,267,107,4
+17,Additive Spline,steat,0,0,0
+17,Additive Spline,fibr,0,0,0
+17,RBF Logistic,norma,241,100,37
+17,RBF Logistic,steat,0,0,0
+17,RBF Logistic,fibr,0,0,0
+17,Random Forest,norma,268,107,3
+17,Random Forest,steat,0,0,0
+17,Random Forest,fibr,0,0,0
+18,kNN,norma,90,3,1
+18,kNN,steat,0,0,0
+18,kNN,fibr,0,0,0
+18,Logistic Regression,norma,91,0,3
+18,Logistic Regression,steat,0,0,0
+18,Logistic Regression,fibr,0,0,0
+18,Additive Spline,norma,90,1,3
+18,Additive Spline,steat,0,0,0
+18,Additive Spline,fibr,0,0,0
+18,RBF Logistic,norma,89,2,3
+18,RBF Logistic,steat,0,0,0
+18,RBF Logistic,fibr,0,0,0
+18,Random Forest,norma,89,1,4
+18,Random Forest,steat,0,0,0
+18,Random Forest,fibr,0,0,0
+19,kNN,norma,98,2,1
+19,kNN,steat,0,0,0
+19,kNN,fibr,0,0,0
+19,Logistic Regression,norma,100,1,0
+19,Logistic Regression,steat,0,0,0
+19,Logistic Regression,fibr,0,0,0
+19,Additive Spline,norma,101,0,0
+19,Additive Spline,steat,0,0,0
+19,Additive Spline,fibr,0,0,0
+19,RBF Logistic,norma,95,1,5
+19,RBF Logistic,steat,0,0,0
+19,RBF Logistic,fibr,0,0,0
+19,Random Forest,norma,99,1,1
+19,Random Forest,steat,0,0,0
+19,Random Forest,fibr,0,0,0
+2,kNN,norma,0,0,0
+2,kNN,steat,17,146,81
+2,kNN,fibr,0,78,219
+2,Logistic Regression,norma,0,0,0
+2,Logistic Regression,steat,77,165,2
+2,Logistic Regression,fibr,11,285,1
+2,Additive Spline,norma,0,0,0
+2,Additive Spline,steat,84,79,81
+2,Additive Spline,fibr,40,18,239
+2,RBF Logistic,norma,0,0,0
+2,RBF Logistic,steat,24,78,142
+2,RBF Logistic,fibr,0,42,255
+2,Random Forest,norma,0,0,0
+2,Random Forest,steat,45,122,77
+2,Random Forest,fibr,0,78,219
+20,kNN,norma,157,1,4
+20,kNN,steat,0,0,0
+20,kNN,fibr,0,0,0
+20,Logistic Regression,norma,162,0,0
+20,Logistic Regression,steat,0,0,0
+20,Logistic Regression,fibr,0,0,0
+20,Additive Spline,norma,161,0,1
+20,Additive Spline,steat,0,0,0
+20,Additive Spline,fibr,0,0,0
+20,RBF Logistic,norma,149,1,12
+20,RBF Logistic,steat,0,0,0
+20,RBF Logistic,fibr,0,0,0
+20,Random Forest,norma,160,0,2
+20,Random Forest,steat,0,0,0
+20,Random Forest,fibr,0,0,0
+23,kNN,norma,18,9,83
+23,kNN,steat,0,0,0
+23,kNN,fibr,0,0,0
+23,Logistic Regression,norma,0,107,3
+23,Logistic Regression,steat,0,0,0
+23,Logistic Regression,fibr,0,0,0
+23,Additive Spline,norma,0,40,70
+23,Additive Spline,steat,0,0,0
+23,Additive Spline,fibr,0,0,0
+23,RBF Logistic,norma,19,18,73
+23,RBF Logistic,steat,0,0,0
+23,RBF Logistic,fibr,0,0,0
+23,Random Forest,norma,0,47,63
+23,Random Forest,steat,0,0,0
+23,Random Forest,fibr,0,0,0
+25,kNN,norma,40,152,21
+25,kNN,steat,0,0,0
+25,kNN,fibr,0,0,0
+25,Logistic Regression,norma,0,210,3
+25,Logistic Regression,steat,0,0,0
+25,Logistic Regression,fibr,0,0,0
+25,Additive Spline,norma,0,209,4
+25,Additive Spline,steat,0,0,0
+25,Additive Spline,fibr,0,0,0
+25,RBF Logistic,norma,0,208,5
+25,RBF Logistic,steat,0,0,0
+25,RBF Logistic,fibr,0,0,0
+25,Random Forest,norma,3,208,2
+25,Random Forest,steat,0,0,0
+25,Random Forest,fibr,0,0,0
+26,kNN,norma,130,0,5
+26,kNN,steat,0,0,0
+26,kNN,fibr,0,0,0
+26,Logistic Regression,norma,112,0,23
+26,Logistic Regression,steat,0,0,0
+26,Logistic Regression,fibr,0,0,0
+26,Additive Spline,norma,110,0,25
+26,Additive Spline,steat,0,0,0
+26,Additive Spline,fibr,0,0,0
+26,RBF Logistic,norma,129,5,1
+26,RBF Logistic,steat,0,0,0
+26,RBF Logistic,fibr,0,0,0
+26,Random Forest,norma,121,0,14
+26,Random Forest,steat,0,0,0
+26,Random Forest,fibr,0,0,0
+27,kNN,norma,54,0,0
+27,kNN,steat,0,0,0
+27,kNN,fibr,0,0,0
+27,Logistic Regression,norma,54,0,0
+27,Logistic Regression,steat,0,0,0
+27,Logistic Regression,fibr,0,0,0
+27,Additive Spline,norma,54,0,0
+27,Additive Spline,steat,0,0,0
+27,Additive Spline,fibr,0,0,0
+27,RBF Logistic,norma,54,0,0
+27,RBF Logistic,steat,0,0,0
+27,RBF Logistic,fibr,0,0,0
+27,Random Forest,norma,54,0,0
+27,Random Forest,steat,0,0,0
+27,Random Forest,fibr,0,0,0
+3,kNN,norma,324,0,2
+3,kNN,steat,0,30,161
+3,kNN,fibr,1,102,266
+3,Logistic Regression,norma,321,0,5
+3,Logistic Regression,steat,38,65,88
+3,Logistic Regression,fibr,5,229,135
+3,Additive Spline,norma,322,3,1
+3,Additive Spline,steat,4,65,122
+3,Additive Spline,fibr,7,220,142
+3,RBF Logistic,norma,278,0,48
+3,RBF Logistic,steat,0,0,191
+3,RBF Logistic,fibr,0,51,318
+3,Random Forest,norma,324,0,2
+3,Random Forest,steat,0,26,165
+3,Random Forest,fibr,2,92,275
+4,kNN,norma,0,0,0
+4,kNN,steat,0,0,0
+4,kNN,fibr,0,5,161
+4,Logistic Regression,norma,0,0,0
+4,Logistic Regression,steat,0,0,0
+4,Logistic Regression,fibr,0,7,159
+4,Additive Spline,norma,0,0,0
+4,Additive Spline,steat,0,0,0
+4,Additive Spline,fibr,0,3,163
+4,RBF Logistic,norma,0,0,0
+4,RBF Logistic,steat,0,0,0
+4,RBF Logistic,fibr,1,3,162
+4,Random Forest,norma,0,0,0
+4,Random Forest,steat,0,0,0
+4,Random Forest,fibr,0,3,163
+5,kNN,norma,0,0,0
+5,kNN,steat,89,228,105
+5,kNN,fibr,0,27,38
+5,Logistic Regression,norma,0,0,0
+5,Logistic Regression,steat,38,285,99
+5,Logistic Regression,fibr,0,8,57
+5,Additive Spline,norma,0,0,0
+5,Additive Spline,steat,41,271,110
+5,Additive Spline,fibr,0,8,57
+5,RBF Logistic,norma,0,0,0
+5,RBF Logistic,steat,33,287,102
+5,RBF Logistic,fibr,0,21,44
+5,Random Forest,norma,0,0,0
+5,Random Forest,steat,55,269,98
+5,Random Forest,fibr,0,26,39
+6,kNN,norma,0,0,0
+6,kNN,steat,48,264,161
+6,kNN,fibr,1,115,165
+6,Logistic Regression,norma,0,0,0
+6,Logistic Regression,steat,1,455,17
+6,Logistic Regression,fibr,16,243,22
+6,Additive Spline,norma,0,0,0
+6,Additive Spline,steat,2,373,98
+6,Additive Spline,fibr,65,50,166
+6,RBF Logistic,norma,0,0,0
+6,RBF Logistic,steat,48,271,154
+6,RBF Logistic,fibr,4,50,227
+6,Random Forest,norma,0,0,0
+6,Random Forest,steat,42,263,168
+6,Random Forest,fibr,8,106,167
+7,kNN,norma,0,0,0
+7,kNN,steat,6,110,15
+7,kNN,fibr,85,189,81
+7,Logistic Regression,norma,0,0,0
+7,Logistic Regression,steat,14,117,0
+7,Logistic Regression,fibr,90,210,55
+7,Additive Spline,norma,0,0,0
+7,Additive Spline,steat,2,123,6
+7,Additive Spline,fibr,55,200,100
+7,RBF Logistic,norma,0,0,0
+7,RBF Logistic,steat,7,124,0
+7,RBF Logistic,fibr,49,205,101
+7,Random Forest,norma,0,0,0
+7,Random Forest,steat,5,123,3
+7,Random Forest,fibr,92,196,67
+8,kNN,norma,0,0,0
+8,kNN,steat,20,257,71
+8,kNN,fibr,15,151,7
+8,Logistic Regression,norma,0,0,0
+8,Logistic Regression,steat,11,257,80
+8,Logistic Regression,fibr,0,168,5
+8,Additive Spline,norma,0,0,0
+8,Additive Spline,steat,7,277,64
+8,Additive Spline,fibr,1,164,8
+8,RBF Logistic,norma,0,0,0
+8,RBF Logistic,steat,9,213,126
+8,RBF Logistic,fibr,7,147,19
+8,Random Forest,norma,0,0,0
+8,Random Forest,steat,24,255,69
+8,Random Forest,fibr,6,155,12
+9,kNN,norma,0,0,0
+9,kNN,steat,12,455,56
+9,kNN,fibr,127,210,78
+9,Logistic Regression,norma,0,0,0
+9,Logistic Regression,steat,7,486,30
+9,Logistic Regression,fibr,122,238,55
+9,Additive Spline,norma,0,0,0
+9,Additive Spline,steat,7,471,45
+9,Additive Spline,fibr,117,236,62
+9,RBF Logistic,norma,0,0,0
+9,RBF Logistic,steat,5,470,48
+9,RBF Logistic,fibr,119,240,56
+9,Random Forest,norma,0,0,0
+9,Random Forest,steat,3,493,27
+9,Random Forest,fibr,113,268,34
+unknown,kNN,norma,4,0,116
+unknown,kNN,steat,0,0,0
+unknown,kNN,fibr,0,0,0
+unknown,Logistic Regression,norma,118,1,1
+unknown,Logistic Regression,steat,0,0,0
+unknown,Logistic Regression,fibr,0,0,0
+unknown,Additive Spline,norma,82,0,38
+unknown,Additive Spline,steat,0,0,0
+unknown,Additive Spline,fibr,0,0,0
+unknown,RBF Logistic,norma,49,0,71
+unknown,RBF Logistic,steat,0,0,0
+unknown,RBF Logistic,fibr,0,0,0
+unknown,Random Forest,norma,6,0,114
+unknown,Random Forest,steat,0,0,0
+unknown,Random Forest,fibr,0,0,0
