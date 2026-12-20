@@ -35,12 +35,12 @@
 \maketitle
 \vspace{-4.2em}
 \begin{abstract}
-We compared five classifiers on 9,834 cells from 104 rat liver images. Holding out filename groups reduced balanced accuracy by 16.73 percentage points on average relative to random cell splits. The highest grouped score was 58.86\% for nearest neighbors, followed by 58.41\% for logistic regression on radial basis features. All ten paired intervals for differences in balanced accuracy included zero. Fibrosis was the most difficult class, with recall below 45\% for every model. The results describe generalization between filename groups in this collection. Animal identities remain unverified.
+We compared five classifiers on 9,834 cells from 104 rat liver images. Holding out filename groups reduced balanced accuracy by 16.73 percentage points on average relative to random cell splits. With all six inputs, the highest prefix score was 58.86\% for nearest neighbors, followed by 58.41\% for logistic regression on radial basis features. All ten paired intervals for differences in balanced accuracy included zero. Under prefix holdout, fibrosis recall was below 45\% for every model. The results describe generalization between filename groups in this collection. Animal identities remain unverified.
 \end{abstract}
 \section{Prediction target and measurements}
 Can fluorescence lifetime imaging microscopy (FLIM) measurements from one segmented cell predict whether its source image shows normal liver, steatosis or fibrosis? Each cell inherits the image label. Its pathological state was not independently assessed.
 
-We ask how the validation unit affects the score (\Sec{gaps}), whether the five classifiers differ on held-out groups (\Sec{comparison} and \Sec{pairs}), which measurements carry predictive information (\Sec{features}) and how predictions change across experimental stages (\Sec{time}). We first describe the sample and then check the recorded amplitudes against the lifetime measurements.
+We ask how the validation unit affects the score (\Sec{gaps}), whether the five classifiers differ on held-out groups (\Sec{comparison} and \Sec{pairs}), which measurements carry predictive information (\Sec{features}) and how predictions change across experimental stages (\Sec{time}). We examine individual measurements in \Sec{single} and estimate linear dimension in \Sec{dimension}.
 We consider a three-class supervised classification problem. For each recorded cell, the input and label are
 \begin{equation}
  x_i=(a_{1i},a_{2i},a_{3i},t_{2i},t_{3i},t_{mi})^\top\in\mathbb R^6,\qquad
@@ -217,6 +217,7 @@ The alternative grouping merges the unmatched field into prefix 16, yielding 25 
 For example, the combined change in BA relative to the original representation and 26 groups is $-1.06$ pp for $k$NN, $-2.75$ pp for logistic regression, $-1.28$ pp for spline, $-0.61$ pp for RBF and $-2.11$ pp for RF. The broad conclusion of limited group-aware classification performance survives both assumptions. The interaction between representation and grouping is descriptive. The new partition also changes training and test compositions. Similar performance does not authenticate the proposed animal identity, so the 26-group definition remains primary.
 
 \subsection{Feature ablation and reduced representations}\label{sec:features}
+\subsubsection{Feature removal and retuning}
 We distinguish two analyses. First, the original outer-fold hyperparameters are retained while refitting on each reduced feature subset. This measures sensitivity to feature removal at fixed hyperparameters, not the best attainable reduced-model performance. We consider the amplitude block, lifetime block, each leave-one-feature-out subset, single features and the pair $(t_2,t_3)$. Second, three predefined reduced representations are independently retuned inside the prefix-level nested validation procedure. The original six-feature configuration is retained as a reference.
 \F{ablation} shows the change after each single deletion. \T{featurefinal} and \F{retuned} compare the independently retuned blocks and lifetime pair.
 \figdata{ablation}{Decrease in balanced accuracy and fibrosis recall after removing a single predictor, using fixed hyperparameters. Negative values indicate improvement.}{ablation}
@@ -225,12 +226,47 @@ With the original settings, removing $t_3$ lowers cell-level BA by 3.06--4.56 po
 \figdata{retuned}{Prefix-level BA and class-specific recalls after independent retuning.}{retuned}
 The independently retuned amplitude-only models achieve 41.49--44.36\% BA, whereas lifetime-only models achieve 53.22--59.13\%. The two-feature models reach 55.43--58.81\%. Across five models, reducing from six features to $(t_2,t_3)$ decreases mean BA by only 0.81 pp but decreases mean fibrosis recall by approximately 10.40 pp. The lifetime-only $k$NN reaches 59.13\% BA and 44.81\% fibrosis recall. Its BA is close to the full-feature result. No statistical equivalence or superiority of the reduced representations is established. Since the choices are informed by exploratory results on this dataset, they should be confirmed independently.
 
+\clearpage
+\subsubsection{Single-attribute classifiers}\label{sec:single}
+How much can a classifier infer from one measurement alone? We refitted each of the five classifiers six times per outer fold, once for each input. We kept the test rows and the hyperparameters selected on the six inputs within that outer training set. Each fit used only the selected measurement. Unlike the deletion experiment in \F{ablation}, this comparison removes the other five predictors together.
+
+\T{single} reports balanced accuracy from pooled held-out predictions for all 90 combinations. A separate search for each input could change the rankings.
+\tabdata{single}{Single-attribute balanced accuracy (\%) \up. Bold marks the best input in each row.}{one_attribute}
+
+\F{single} averages the five scores for each input and split. The highest mean shifts from $t_3$ for cells and fields (55.90\% and 54.32\%) to $t_2$ for prefixes (53.96\%). In the prefix split, $t_2$ leads for four classifiers. Linear logistic regression favors $t_3$.
+\figdata{single}{Mean scores by input. Labels give prefix scores. The dashed line marks constant prediction.}{one_attribute}
+
+The strongest single input under prefix holdout was $t_2$ with RBF logistic regression. Its BA of 56.37\% was close to the same classifier's six-input score of 58.41\%. The difference was much larger for fibrosis recall, which fell from 44.24\% to 23.92\%. The mean lifetime $t_m$ alone averaged only 38.71\% BA. These exploratory rankings do not establish that one lifetime can replace the full measurements.
+
+\clearpage
 \subsection{Feature geometry and decision boundaries}\label{sec:geometry}
-We first examine lifetime coordinates, projections and group means. We then compare decision regions for one held-out fold with errors pooled across all five folds.
+\subsubsection{Estimating linear dimension with PCA}\label{sec:dimension}
+We fitted principal component analysis (PCA) to six standardized inputs from all 9,834 cells without using labels. Let $\lambda_1\geq\cdots\geq\lambda_6$ denote the sample covariance eigenvalues. The share of variance explained by component $j$ is $v_j=\lambda_j/\sum_{i=1}^{6}\lambda_i$ (\T{spectrum}).
+\tabdata{spectrum}{PCA spectrum. The broken-stick column gives the expected share at each rank.}{pca_spectrum}
+
+\smallskip\noindent\textbf{Kaiser rule.} Retain components whose variance share reaches the average $1/6$ (16.67\%). The first two pass. PC3 accounts for only 12.29\%, so the estimated dimension is two.
+
+\smallskip\noindent\textbf{Broken-stick rule.} For six pieces of a randomly partitioned unit interval, the expected share of the $j$th largest piece is $b_j=\frac{1}{6}\sum_{i=j}^{6}1/i$. Starting at PC1, retain consecutive components while $v_j\geq b_j$. PC2 narrowly exceeds its threshold (24.83\% versus 24.17\%). PC3 falls below 15.83\%, so this rule also retains two components.
+
+\smallskip\noindent\textbf{Condition number with $C=10$.} For the covariance matrix in the first $k$ principal coordinates, the condition number is $\kappa_k=\lambda_1/\lambda_k$. We take the largest $k$ satisfying $\kappa_k\leq 10$. The ratio rises from 7.34 at PC4 to 18.86 at PC5. Equivalently, the eigenvalue cutoff is $\lambda_1/10=0.3146$.
+
+\F{spectrum} shows the thresholds. \T{dimensions} compares the resulting dimensions.
+\figdata{spectrum}{Scree plot. The broken-stick thresholds are scaled by the sum of the eigenvalues.}{pca_spectrum}
+\begin{table}[H]\centering
+\caption{Estimated linear dimension under each retention rule.}\label{tab:dimensions}\small
+\begin{tabular}{llrr}\toprule
+Criterion & Retention rule & Dimension & Variance retained (\%)\\\midrule
+Kaiser & $v_j\geq 1/6$ & 2 & 77.27\\
+Broken stick & $v_j\geq b_j$ until first failure & 2 & 77.27\\
+Condition number & $\lambda_1/\lambda_k\leq 10$ & 4 & 96.70\\\bottomrule
+\end{tabular}\end{table}
+
+PC3 and PC4 add 19.43 percentage points of explained variance. Only the condition rule retains them. These estimates describe input variation. We trained the classifiers on the original measurements and used no full-sample PCA scores in prediction.
+
 \subsubsection{Lifetime space and projections}
 Across 9,834 cells, the Pearson correlations between amplitudes are $-0.855$ for $(a_1,a_2)$, $-0.526$ for $(a_1,a_3)$ and $+0.589$ for $(a_2,a_3)$. In the lifetime plane (\F{lifetime}), normal cells form a relatively compact central region. The two pathologies overlap extensively.
 \figdata{lifetime}{Cell-level distributions in the $(t_2,t_3)$ plane, jointly and by class.}{lifetimes}
-PCA on the six standardized inputs explains 77.27\% of total variance in two components and 96.70\% in four. Explained variance does not measure discrimination. For \F{umap}, we standardized the same six inputs over all 9,834 cells and fitted a two-dimensional UMAP with Euclidean distance, 30 neighbors, minimum distance 0.1, spectral initialization, seed 42 and one worker (\texttt{umap-learn} 0.6.0, other defaults). Both projections are descriptive. We added tissue labels after fitting and used neither embedding for prediction.
+We also examined a nonlinear projection of the six inputs. For \F{umap}, we standardized the same six inputs over all 9,834 cells and fitted a two-dimensional UMAP with Euclidean distance, 30 neighbors, minimum distance 0.1, spectral initialization, seed 42 and one worker (\texttt{umap-learn} 0.6.0, other defaults). Both projections are descriptive. We added tissue labels after fitting and used neither embedding for prediction.
 \figdata{umap}{UMAP projection, displayed jointly and by true class.}{umap}
 \figdata{centroids}{Cell clouds, field means and prefix-class means in lifetime space.}{centroids}
 \F{centroids} compares field means with the cell-weighted mean for each prefix within a tissue.
@@ -291,12 +327,18 @@ One week-six, day-three image with prefix 9 has a \texttt{CCl4} filename and 83 
 The ranking is unchanged. The $k$NN lead over RBF changes from 0.45 to 0.55 points. In the week-exclusion test, mean pathology recall falls from 39.36\% to 39.04\% for $k$NN and from 44.28\% to 43.94\% for RBF. Both remain below 50\%. These calculations measure sensitivity to the scoring denominator. Removing or relabeling the field during training could also change the selected configurations and predictions. The acquisition log is needed to verify the label.
 
 \section{Conclusion}
-The validation unit changed the result more than the choice among the five classifiers. With random cell splits, balanced accuracy ranged from 66.25\% to 78.79\%. Holding out filename groups reduced that range to 56.38--58.86\%. The paired intervals for all five decreases exclude zero. The ten intervals comparing classifiers on held-out groups all include zero. Our data do not establish a clear winner on balanced accuracy.
-Fibrosis was the main source of error. The retuned lifetime block outperformed the amplitude block for each classifier. Keeping only $t_2$ and $t_3$ preserved much of the average balanced accuracy while losing about ten points of fibrosis recall. Aggregate performance remained limited under both sign conventions and both grouping rules. On the 130 affected fibrosis cells, replacing $a_1$ with its magnitude reduced $k$NN recall from 98.46\% to 19.23\% with the original grouping. A small average change can conceal large effects within a field.
-Both temporal models lost balanced accuracy when we excluded the test day from training. On the weekly task, both fell below the 50\% mean pathology recall obtained by always predicting one pathology. Training size and composition changed together. No matched-size control was used. We evaluated one partition per design, adapted grids during exploration and used unadjusted intervals conditional on stored predictions. The projections are descriptive.
+The validation unit mattered more than the classifier. Random cell splits yielded 66.25--78.79\% BA, compared with 56.38--58.86\% on held-out prefixes. All five paired intervals for this decrease exclude zero. All ten intervals comparing classifiers on held-out prefixes include zero.
 
-Each prediction uses one cell to estimate the tissue label assigned to its source image. Individual cell pathology was not independently assessed. Unverified identifiers and the absence of an external cohort limit the interpretation of these results. They do not establish animal-level or clinical diagnostic accuracy.
-The next priority is to reconcile the acquisition key with the disputed field, the filename tokens and the negative amplitudes. An independent comparison should hold out verified animals and include controls sampled across experimental stages.
+The lifetime block outperformed the amplitude block for every classifier. Keeping only $t_2$ and $t_3$ cost about ten points of mean fibrosis recall. Likewise, replacing $a_1$ with its magnitude had a modest effect on overall BA, yet $k$NN recall on the 130 affected cells fell from 98.46\% to 19.23\%. Both temporal models lost BA after day exclusion and fell below the 50\% constant-pathology benchmark after week exclusion. Training size and composition changed together.
+
+These estimates concern the source image label inherited by each cell. We used one partition per design, adapted grids during exploration and computed unadjusted intervals conditional on stored predictions. The animal identities remain unverified. The study cannot establish individual cell pathology or animal-level diagnostic accuracy.
+
+\subsection*{Final recommendation}
+For equal weight on all three tissues, we recommend six-input $k$NN as a starting model. It is simple to fit and had the highest prefix BA among the five full-input models (58.86\%). Its 0.45-point lead over RBF logistic regression remains uncertain (paired 95\% interval $[-3.03,\,3.57]$ points). The lifetime-only $k$NN score of 59.13\% merits independent confirmation.
+
+Standardize inputs on each training set and select $k$ and voting weights by grouped inner validation. Selected values ranged from 5 to 97 across prefix folds. We fixed $k=41$ only for the time experiment.
+
+If missing fibrosis is the main concern, prioritize RBF logistic regression for further testing. Its fibrosis recall was 44.24\% versus 39.85\% for $k$NN. The paired 95\% interval for this advantage spans zero ($[-2.06,\,10.66]$ points). Both models missed over half the fibrosis cases. Verify the disputed label and acquisition records, then test on independent animals with controls across stages.
 
 \section*{Reproducibility and data sources}
 \paragraph{Source and environment.}

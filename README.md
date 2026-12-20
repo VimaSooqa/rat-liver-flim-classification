@@ -70,10 +70,11 @@ The [verification script](report/supplement/reproduce.py) checks the CSV digest 
 | [field_sensitivity.csv](report/supplement/field_sensitivity.csv) | Changes in percentage points when excluding 83 cells from scoring. Weekly scores average the two pathology recalls. Other scores average all three recalls. |
 | [timing.csv](report/supplement/timing.csv) | Seconds measured on the first inner split of prefix fold 1. The report estimates total runtime by extrapolating these measurements and allowing time for refits. |
 
-Run these optional commands from the repository root in a separate copy to preserve the published files. The first replaces six figures. The second runs all five search grids on one split and overwrites `timing.csv`.
+Run these optional commands from the repository root in a separate copy to preserve the published files. The first redraws six figures. The second regenerates the single-attribute and PCA figures and their numerical tables. The last runs all five search grids on one split and overwrites `timing.csv`.
 
 ```sh
 python report/supplement/charts.py . report/figures
+python report/supplement/feature_analysis.py
 python report/supplement/timing.py data/raw/liver_FLIM_data.csv
 ```
 
