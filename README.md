@@ -1,6 +1,6 @@
 # Rat liver tissue classification using single-cell FLIM
 
-[Report (PDF)](report/report.pdf) · [Notebook](notebooks/ida_proj.ipynb) · [LaTeX source](report/main.tex) · [Results](results/metrics/) · [Reproducibility checks](report/supplement/)
+[Report (PDF)](report/report.pdf) · [Notebook](notebooks/ida_proj.ipynb) · [LaTeX source](report/main.tex) · [Results](results/metrics/) · [Reproducibility checks](#check-the-published-results-without-retraining) · [Build the PDF](#build-the-pdf)
 
 Can fluorescence lifetime imaging microscopy (FLIM) measurements from one cell distinguish normal rat liver, steatosis and fibrosis? We compared five classifiers using **9,834 cells from 104 microscopy fields**. Each cell inherits its source image’s tissue label.
 
@@ -55,7 +55,39 @@ With the original CSV in place, run the following command from the repository ro
 python report/supplement/reproduce.py .
 ```
 
-This checks fold membership, tied kNN votes and all ten paired balanced accuracy intervals. It regenerates the [supplementary data](report/supplement/), including the analysis of the disputed field. The [report build instructions](report/README.txt) explain how to compile the PDF without running Python.
+The [verification script](report/supplement/reproduce.py) checks the CSV digest and compares all three outer fold assignments with the saved predictions. It reconstructs tied kNN votes in prefix fold 5 and verifies all ten paired balanced accuracy intervals. It regenerates the split, field sensitivity and bootstrap files while preserving the original labels and predictions.
+
+<details>
+<summary>Supplementary files and optional scripts</summary>
+
+| File | Contents |
+|---|---|
+| [ordered_grids.json](report/supplement/ordered_grids.json) | Final hyperparameter candidates in the order used to break ties. |
+| [folds.csv](report/supplement/folds.csv) | Zero-based row positions and outer test folds. Each inner column gives the validation fold or zero for outer test rows. The merged design assigns the unmatched field to prefix 16. |
+| [split_counts.csv](report/supplement/split_counts.csv) | Seeds and validation class counts for 60 inner splits. The first 45 correspond to Appendix D. |
+| [prefix_confusions.csv](report/supplement/prefix_confusions.csv) | Confusion matrices by filename prefix, including `unknown`. Rows give true classes and columns give predictions. |
+| [bootstrap_counts.csv.gz](report/supplement/bootstrap_counts.csv.gz) | Counts for 10,000 bootstrap draws. Each row sums to 26. The validity flag indicates whether all three classes are present. |
+| [field_sensitivity.csv](report/supplement/field_sensitivity.csv) | Changes in percentage points when excluding 83 cells from scoring. Weekly scores average the two pathology recalls. Other scores average all three recalls. |
+| [timing.csv](report/supplement/timing.csv) | Seconds measured on the first inner split of prefix fold 1. The report estimates total runtime by extrapolating these measurements and allowing time for refits. |
+
+Run these optional commands from the repository root in a separate copy to preserve the published files. The first replaces six figures. The second runs all five search grids on one split and overwrites `timing.csv`.
+
+```sh
+python report/supplement/charts.py . report/figures
+python report/supplement/timing.py data/raw/liver_FLIM_data.csv
+```
+
+</details>
+
+## Build the PDF
+
+The [report directory](report/) includes all figures, tables and references. In Overleaf, select `main.tex` as the root document and pdfLaTeX as the compiler. To build [report.pdf](report/report.pdf) locally, start at the repository root and run the commands below. The second pass resolves cross-references. No Python environment or raw data is required.
+
+```sh
+cd report
+pdflatex -no-shell-escape -halt-on-error -jobname=report main.tex
+pdflatex -no-shell-escape -halt-on-error -jobname=report main.tex
+```
 
 ## Data attribution
 
