@@ -30,6 +30,12 @@ Two limitations affect interpretation.
 - Filename prefixes may combine different animals or split observations from the same animal. Animal-level performance remains unknown.
 - One field has a `CCl4` filename and 83 steatosis labels. Excluding those cells from scoring lowered balanced accuracy by 0.17–0.30 percentage points across the five classifiers and preserved their order. The [sensitivity analysis](report/supplement/field_sensitivity.csv) keeps the original labels and trained models.
 
+## What would image review involve?
+
+In an exploratory check, we counted each field once if any of its cells received a fibrosis prediction. kNN flagged 95 of 104 fields, including all 37 labeled fibrosis. RBF logistic regression flagged 91 fields and included 35 of the 37. Higher cell-level recall did not guarantee wider field coverage. No review times were measured.
+
+The [workload script](report/supplement/review_workload.py) regenerates the [cell counts](report/tables/review_workload.tex) and [field comparison](report/figures/review_workload.png) from stored predictions. Run `python report/supplement/review_workload.py` from the repository root with the project dependencies installed.
+
 ## Reproduce the study
 
 Use Python 3.13 in a fresh virtual environment. From the repository root, install the [pinned packages](requirements.txt) and open the notebook in a Jupyter-compatible editor. Select that environment as the kernel.

@@ -35,10 +35,15 @@
 \maketitle
 \vspace{-4.2em}
 \begin{abstract}
-We compared five classifiers on 9,834 cells from 104 rat liver images. Holding out filename groups reduced balanced accuracy by 16.73 percentage points on average relative to random cell splits. With all six inputs, the highest prefix score was 58.86\% for nearest neighbors, followed by 58.41\% for logistic regression on radial basis features. All ten paired intervals for differences in balanced accuracy included zero. Under prefix holdout, fibrosis recall was below 45\% for every model. The results describe generalization between filename groups in this collection. Animal identities remain unverified.
+We compared five classifiers on 9,834 cells from 104 rat liver images. Holding out filename groups reduced balanced accuracy by 16.73 percentage points on average relative to random cell splits. With all six inputs, the highest prefix score was 58.86\% for nearest neighbors, followed by 58.41\% for logistic regression on radial basis features. All ten paired intervals for differences in balanced accuracy included zero. Under prefix holdout, fibrosis recall was below 45\% for every model. The results describe generalization between filename groups in this collection. Flagging an image after one fibrosis prediction would send 95 of 104 images for review with nearest neighbors. Animal identities remain unverified.
 \end{abstract}
 \section{Prediction target and measurements}
 Can fluorescence lifetime imaging microscopy (FLIM) measurements from one segmented cell predict whether its source image shows normal liver, steatosis or fibrosis? Each cell inherits the image label. Its pathological state was not independently assessed.
+
+\paragraph{Practical motivation.}
+A researcher comparing experimental stages may need to find images worth checking among thousands of cell measurements. A model could flag fields whose fluorescence patterns suggest fibrosis and help decide which images to inspect first. A missed field could leave a relevant pattern unseen. Too many false alarms could leave the researcher with nearly the entire collection to review.
+
+We therefore evaluate two questions. How often does a prediction from one cell match its source image label? If a single fibrosis prediction triggers review of the whole field, how many images would a researcher need to inspect, and how many fibrosis fields would be left out? We quantify this second question in \Sec{impact} using held-out predictions. The proposed use is to prioritize image review in this rat study.
 
 We ask how the validation unit affects the score (\Sec{gaps}), whether the five classifiers differ on held-out groups (\Sec{comparison} and \Sec{pairs}), which measurements carry predictive information (\Sec{features}) and how predictions change across experimental stages (\Sec{time}). We examine individual measurements in \Sec{single} and estimate linear dimension in \Sec{dimension}.
 We consider a three-class supervised classification problem. For each recorded cell, the input and label are
@@ -50,8 +55,16 @@ Each fitted component pairs a relative amplitude $a_j$ (\%) with a lifetime $t_j
 
 We use the automatic segmentation export \texttt{liver\_FLIM\_data.csv} from Zenodo~\cite{data}. The related study reports grouped binary comparisons~\cite{shchechkin}. A binary comparison of normal and diseased tissue cannot show how often a model confuses fibrosis with steatosis. We quantify this confusion under three validation designs. The dissertation describes the wider liver imaging context~\cite{dissertation}.
 
-\subsection{Data composition and measurements}
-\T{variables} lists the 16 complete columns. No entire row is duplicated. The first lifetime $t_1$ is fixed at 400 ps, and the segmentation method is constant. Filename, week, day, fit quality and bright area are excluded from prediction. Week denotes the stage of pathology development and day the regeneration time~\cite{data}.
+\subsection{Data preparation and feature selection}
+\T{variables} lists all 16 columns. All 9,834 rows are complete and no two entire rows are identical. We kept every row without imputation. The target \texttt{data\_type} retains the three original categories, \texttt{norma}, \texttt{steat} and \texttt{fibr}. We treat them as unordered labels because the two pathologies are separate outcomes. All six predictors are numeric, so no categorical input encoding is needed.
+
+\paragraph{Choice of inputs.}
+The first lifetime $t_1$ is fixed at 400 ps, and the segmentation method is constant. Neither can distinguish observations. The cell indices and image name can identify observations or their source. We reserve these for tracking and grouping. Week records the stage of pathology development and day the regeneration time~\cite{data}. Including them would let the model exploit when an image was acquired. We exclude fit quality (\texttt{chi}) and bright area to isolate the information in the fluorescence decay parameters. Their possible value in a broader model remains open.
+
+\paragraph{Scaling and transformations.}
+Lifetimes are measured in picoseconds and amplitudes in percent. Without scaling, a numerical change of several hundred picoseconds could dominate a distance calculation. For neighbors and logistic models we subtract each training mean and divide by the training standard deviation. This also makes regularization less sensitive to measurement units. The forest uses raw values because its threshold splits depend on the ordering of each feature.
+
+The main analysis keeps the recorded amplitudes. We examine their signs separately in \Sec{quality} before testing the effect of replacing negative values by their magnitudes. For prediction we fit transformations within each training split. The full-sample projections in \Sec{geometry} are descriptive.
 \begin{table}[H]\centering\caption{Original variables and distinct recorded values. Missing count is zero for every variable.}\label{tab:variables}\small
 \begin{tabular}{lrlr}\toprule
 Variable & Distinct & Variable & Distinct\\\midrule
@@ -185,7 +198,7 @@ Balanced accuracy is the primary selection criterion. It assigns equal weight to
 \subsection{Evaluation protocol}
 All classifiers share the same partitions within each design. The primary comparison pools out-of-fold predictions. We retune after changing the amplitude convention or grouping. For ablation, we first retain each fold's selected configuration, then retune three reduced representations. The uncertainty analysis resamples existing predictions. The time comparison uses two fixed configurations. Each design has one five-fold partition.
 \section{Experimental results}
-We first compare tuning behavior and held-out predictions. Next we change the amplitude signs, grouping and feature sets, then inspect the geometry of the errors. We finish with paired uncertainty estimates and time exclusions. In the tables, \up{} denotes a score to maximize and \down{} an error to minimize. Signed contrasts retain the direction stated in their captions.
+We first compare tuning behavior and held-out predictions. Next we change the amplitude signs, grouping and feature sets, then inspect the geometry of the errors. We then assess uncertainty, time exclusions, a disputed label and the workload of image review. In the tables, \up{} denotes a score to maximize and \down{} an error to minimize. Signed contrasts retain the direction stated in their captions.
 \subsection{Hyperparameter selection and convergence}
 The $k$NN search favors small, distance-weighted neighborhoods (12--18) for random cell folds, with more variable settings in grouped validation. Linear logistic regression exhibits a broad inner-score plateau. In the expanded spline grid, eight of fifteen inner maxima improve. Cell folds select seven or nine knots, while six grouped folds select two knots. The selected spline fits produced no convergence warnings. RBF cell folds select 256 components and $C=1000$. Grouped folds choose more varied configurations. The complete selection tables and profile plots are provided in Appendix~\ref{app:tuning}. In \F{rfsize}, inner scores change little between 200 and 800 trees. We use 200 trees for the main comparison.
 \figdata{rfsize}{Inner BA by tree count. Thin lines show folds and the thick line their unweighted mean.}{rf_size}
@@ -326,7 +339,27 @@ One week-six, day-three image with prefix 9 has a \texttt{CCl4} filename and 83 
 \tabdata{fieldcheck}{Prefix holdout with fixed predictions. The middle score uses the remaining 9,751 cells. The last column gives the change in percentage points before rounding.}{fieldcheck}
 The ranking is unchanged. The $k$NN lead over RBF changes from 0.45 to 0.55 points. In the week-exclusion test, mean pathology recall falls from 39.36\% to 39.04\% for $k$NN and from 44.28\% to 43.94\% for RBF. Both remain below 50\%. These calculations measure sensitivity to the scoring denominator. Removing or relabeling the field during training could also change the selected configurations and predictions. The acquisition log is needed to verify the label.
 
+\subsection{Practical impact on image review}\label{sec:impact}
+We used the original six inputs and the same 9,834 held-out predictions per model as in \T{comparisonfinal} for the prefix split. A flag is a prediction of fibrosis. Of the 9,834 cells, 3,307 came from images labeled fibrosis. \T{workload} counts correct three-class predictions separately from the outcomes of a fibrosis flag.
+\tabdata{workload}{Cell counts under prefix holdout. Precision is the percentage of flags from fibrosis fields. It is undefined when a classifier issues no flags.}{review_workload}
+
+\paragraph{What would a reviewer see?}
+$k$NN matched 5,739 source labels, 2,164 more than always predicting steatosis. Of its 2,750 fibrosis flags, 1,432 came from normal or steatosis images. Fewer than half of the flagged cells therefore came from fibrosis images. The comparison with a constant prediction measures improvement over a simple baseline. We have no measurements of human accuracy or review speed.
+
+RBF logistic regression correctly flagged 145 more fibrosis observations than $k$NN overall and produced 188 more false flags. The two sets of correct flags overlap only partly. Both models found 1,038 observations, RBF alone found 425 and $k$NN alone found 280. Those differences matter when considering which images reach a reviewer.
+
+\paragraph{From cells to fields.}
+Consider an exploratory rule that sends a field for review if any of its cells receives a fibrosis prediction. We grouped predictions by the original image name and counted each field once. We applied the same rule to every classifier without tuning a threshold. \F{workload} compares the number of images selected with the number of fibrosis images included.
+\figdata{workload}{Review triggered by at least one fibrosis flag. The denominators are all 104 images on the left and the 37 images labeled fibrosis on the right.}{review_workload}
+
+$k$NN would send 95 of 104 fields for review, including all 37 fibrosis fields. This would leave nine fields (8.65\%) outside the queue. RBF would send 91 fields and miss two fibrosis fields, despite its higher cell-level fibrosis recall. A model can flag many cells in one image while missing another image entirely.
+
+This rule gives larger fields more chances to trigger review. The counts describe this collection and cannot establish time savings or guarantee coverage on new animals. A follow-up study should fix the review rule in advance, compare assisted and unassisted review on independent animals, and record review time and missed fibrosis fields.
+
 \section{Conclusion}
+The six measurements help predict the tissue label, but they do not justify skipping expert review. Even the rule that covered every fibrosis field with $k$NN selected more than nine in ten images.
+
+
 The validation unit mattered more than the classifier. Random cell splits yielded 66.25--78.79\% BA, compared with 56.38--58.86\% on held-out prefixes. All five paired intervals for this decrease exclude zero. All ten intervals comparing classifiers on held-out prefixes include zero.
 
 The lifetime block outperformed the amplitude block for every classifier. Keeping only $t_2$ and $t_3$ cost about ten points of mean fibrosis recall. Likewise, replacing $a_1$ with its magnitude had a modest effect on overall BA, yet $k$NN recall on the 130 affected cells fell from 98.46\% to 19.23\%. Both temporal models lost BA after day exclusion and fell below the 50\% constant-pathology benchmark after week exclusion. Training size and composition changed together.
@@ -338,7 +371,7 @@ For equal weight on all three tissues, we recommend six-input $k$NN as a startin
 
 Standardize inputs on each training set and select $k$ and voting weights by grouped inner validation. Selected values ranged from 5 to 97 across prefix folds. We fixed $k=41$ only for the time experiment.
 
-If missing fibrosis is the main concern, prioritize RBF logistic regression for further testing. Its fibrosis recall was 44.24\% versus 39.85\% for $k$NN. The paired 95\% interval for this advantage spans zero ($[-2.06,\,10.66]$ points). Both models missed over half the fibrosis cases. Verify the disputed label and acquisition records, then test on independent animals with controls across stages.
+If missing fibrosis is the main concern, prioritize RBF logistic regression for further testing. Its fibrosis recall was 44.24\% versus 39.85\% for $k$NN. The paired 95\% interval for this advantage spans zero ($[-2.06,\,10.66]$ points). Both models missed over half the cells from fibrosis fields. For image review, the higher cell recall of RBF did not translate into better field coverage (\Sec{impact}). Verify the disputed label and acquisition records, then test on independent animals with controls across stages.
 
 \section*{Reproducibility and data sources}
 \paragraph{Source and environment.}
